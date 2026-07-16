@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Financeiro | Painel Tia Gabi Odontopediatra</title>
+  <meta name="robots" content="noindex, nofollow">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body data-page="financeiro">
+
+  <div class="app-shell">
+
+    <!-- ===== SIDEBAR ===== -->
+    <aside class="sidebar">
+      <p class="sidebar-logo">tia gabi <span>admin</span></p>
+      <nav class="sidebar-nav">
+        <a href="agenda.html" data-page="agenda">Agenda</a>
+        <a href="pacientes.html" data-page="pacientes">Pacientes</a>
+        <a href="financeiro.html" data-page="financeiro">Financeiro</a>
+      </nav>
+      <button type="button" class="sidebar-logout" id="logoutBtn">Sair</button>
+    </aside>
+
+    <!-- ===== CONTEÚDO ===== -->
+    <main class="content">
+      <div class="content-header">
+        <h1>Financeiro</h1>
+      </div>
+
+      <div class="filtros-periodo">
+        <div class="field">
+          <label for="filtroInicio">De</label>
+          <input type="date" id="filtroInicio">
+        </div>
+        <div class="field">
+          <label for="filtroFim">Até</label>
+          <input type="date" id="filtroFim">
+        </div>
+      </div>
+
+      <div class="resumo-grid">
+        <div class="resumo-card">
+          <h3>Total no período</h3>
+          <strong id="resumoTotal">R$ 0,00</strong>
+        </div>
+        <div class="resumo-card">
+          <h3>Recebido</h3>
+          <strong id="resumoPago">R$ 0,00</strong>
+        </div>
+        <div class="resumo-card pendente">
+          <h3>Pendente</h3>
+          <strong id="resumoPendente">R$ 0,00</strong>
+        </div>
+      </div>
+
+      <div class="financeiro-tabela-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Data</th>
+              <th>Paciente</th>
+              <th>Procedimento</th>
+              <th>Valor</th>
+              <th>Pagamento</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="financeiroTabela"></tbody>
+        </table>
+      </div>
+
+      <div class="por-procedimento">
+        <h2>Ganhos por procedimento</h2>
+        <div id="porProcedimento"></div>
+      </div>
+    </main>
+
+  </div>
+
+  <script type="module" src="js/auth-guard.js"></script>
+  <script type="module" src="js/financeiro.js"></script>
+</body>
+</html>

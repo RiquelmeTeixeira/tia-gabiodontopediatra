@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pacientes | Painel Tia Gabi Odontopediatra</title>
+  <meta name="robots" content="noindex, nofollow">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body data-page="pacientes">
+
+  <div class="app-shell">
+
+    <!-- ===== SIDEBAR ===== -->
+    <aside class="sidebar">
+      <p class="sidebar-logo">tia gabi <span>admin</span></p>
+      <nav class="sidebar-nav">
+        <a href="agenda.html" data-page="agenda">Agenda</a>
+        <a href="pacientes.html" data-page="pacientes">Pacientes</a>
+        <a href="financeiro.html" data-page="financeiro">Financeiro</a>
+      </nav>
+      <button type="button" class="sidebar-logout" id="logoutBtn">Sair</button>
+    </aside>
+
+    <!-- ===== CONTEÚDO ===== -->
+    <main class="content">
+
+      <!-- ---- Lista de pacientes ---- -->
+      <div id="pacientesListaView">
+        <div class="content-header">
+          <h1>Pacientes</h1>
+          <button type="button" class="btn btn-primary" id="novoPacienteBtn">+ Novo paciente</button>
+        </div>
+
+        <div class="field pacientes-busca">
+          <input type="search" id="pacientesBusca" placeholder="Buscar paciente pelo nome…">
+        </div>
+
+        <div class="pacientes-lista" id="pacientesLista"></div>
+      </div>
+
+      <!-- ---- Ficha do paciente ---- -->
+      <div id="fichaView" hidden>
+        <div class="ficha-header">
+          <button type="button" class="btn btn-ghost" id="fichaVoltar">&larr; Voltar</button>
+          <h1>Ficha do paciente</h1>
+        </div>
+
+        <div class="ficha-grid">
+          <div>
+            <div class="ficha-card">
+              <h2>Dados</h2>
+              <form id="fichaEditarForm">
+                <div class="field">
+                  <label for="fichaNome">Nome</label>
+                  <input type="text" id="fichaNome" name="nome" required>
+                </div>
+                <div class="field-row">
+                  <div class="field">
+                    <label for="fichaDataNascimento">Data de nascimento</label>
+                    <input type="date" id="fichaDataNascimento" name="dataNascimento">
+                  </div>
+                  <div class="field">
+                    <label for="fichaTelefone">Telefone</label>
+                    <input type="tel" id="fichaTelefone" name="telefone">
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="fichaResponsavel">Responsável (quando criança/bebê)</label>
+                  <input type="text" id="fichaResponsavel" name="responsavel">
+                </div>
+                <div class="field">
+                  <label for="fichaObservacoes">Observações</label>
+                  <textarea id="fichaObservacoes" name="observacoes"></textarea>
+                </div>
+
+                <p class="success-msg" id="fichaSalvoMsg" hidden>Salvo.</p>
+
+                <div class="form-actions">
+                  <button type="submit" class="btn btn-primary">Salvar alterações</button>
+                </div>
+              </form>
+            </div>
+
+            <div class="ficha-card">
+              <h2>Documentos</h2>
+              <div id="fichaDocumentos"></div>
+
+              <form id="fichaDocumentoForm" class="documento-form">
+                <input type="text" name="nome" placeholder="Nome do documento" required>
+                <input type="url" name="url" placeholder="Link (ex.: Google Drive)" required>
+                <button type="submit" class="btn btn-ghost">Adicionar</button>
+              </form>
+            </div>
+          </div>
+
+          <div>
+            <div class="ficha-card">
+              <h2>Histórico de atendimentos</h2>
+              <div id="fichaHistorico"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+
+  </div>
+
+  <!-- ===== MODAL: NOVO PACIENTE ===== -->
+  <dialog id="novoPacienteDialog">
+    <h2>Novo paciente</h2>
+    <form id="novoPacienteForm">
+      <div class="field">
+        <label for="pacienteNome">Nome</label>
+        <input type="text" id="pacienteNome" name="nome" required>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="pacienteDataNascimento">Data de nascimento</label>
+          <input type="date" id="pacienteDataNascimento" name="dataNascimento">
+        </div>
+        <div class="field">
+          <label for="pacienteTelefone">Telefone</label>
+          <input type="tel" id="pacienteTelefone" name="telefone">
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="pacienteResponsavel">Responsável (quando criança/bebê)</label>
+        <input type="text" id="pacienteResponsavel" name="responsavel">
+      </div>
+
+      <div class="field">
+        <label for="pacienteObservacoes">Observações</label>
+        <textarea id="pacienteObservacoes" name="observacoes"></textarea>
+      </div>
+
+      <div class="form-actions">
+        <button type="button" class="btn btn-ghost dialog-cancel">Cancelar</button>
+        <button type="submit" class="btn btn-primary">Salvar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="js/auth-guard.js"></script>
+  <script type="module" src="js/pacientes.js"></script>
+</body>
+</html>
