@@ -45,6 +45,7 @@ function renderBoard(board, atendimentos) {
 
     const column = document.createElement('div');
     column.className = 'kanban-column';
+    column.dataset.status = status;
     column.innerHTML = `
       <div class="kanban-column-header">
         <h3>${status}</h3>
@@ -63,6 +64,7 @@ function renderBoard(board, atendimentos) {
 function renderCard(atendimento) {
   const card = document.createElement('article');
   card.className = 'kanban-card';
+  card.dataset.status = atendimento.status;
 
   card.innerHTML = `
     <p class="card-paciente">${atendimento.pacienteNome ?? '—'}</p>

@@ -56,11 +56,14 @@ tia-gabi-odontopediatria/
       de terceiro nem gerada como substituta definitiva)
 - [x] Firebase: projeto criado, Firestore ativado, config colada
 - [x] Estrutura do painel admin (login, agenda kanban, ficha do paciente,
-      financeiro) — CRUD funcional contra o Firestore, não testado em
-      navegador real ainda (sem browser tool disponível na sessão que
-      construiu). Falta: colar `firestore.rules` no console, ativar
-      Authentication (e-mail/senha) e criar o usuário da Dra. Gabi, depois
-      testar o fluxo de login → agenda → paciente → financeiro na prática.
+      financeiro) — CRUD funcional contra o Firestore.
+- [x] `firestore.rules` publicadas no console + Authentication (e-mail/senha)
+      ativado com o usuário da Dra. Gabi criado.
+- [x] Fluxo completo testado num navegador real (login → agenda) — confirmado
+      funcionando pela Tete.
+- [ ] Ajuste visual em andamento: paleta rosa/azul clarinho, animações e
+      correção de layout cortado na Agenda já aplicados; aguardando
+      referências visuais adicionais pra afinar.
 - [ ] Documentos do paciente usam link (ex.: Google Drive) em vez de upload
       direto — upload via Firebase Storage exigiria upgrade pro plano Blaze
       (pay-as-you-go), decisão que fica pra depois se for necessário.

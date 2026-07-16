@@ -4,13 +4,14 @@
 
 /* ---- Tokens ------------------------------------------------------------ */
 :root {
-  --cream:        #FFF8F0;
-  --blush:        #FBDCC9;
-  --teal:         #1F5C56;
-  --teal-deep:    #16403C;
-  --coral:        #F4805A;
-  --coral-dark:   #E86A42;
-  --ink:          #26302E;
+  --cream:        #FFF6FA;
+  --blush:        #FCE0EC;
+  --skyblue:      #DCF1FC;
+  --teal:         #4FA9D6;
+  --teal-deep:    #1F4E74;
+  --coral:        #FF6FA0;
+  --coral-dark:   #E84F86;
+  --ink:          #2E2A3B;
   --white:        #FFFFFF;
 
   --font-display: 'Baloo 2', sans-serif;
@@ -19,6 +20,9 @@
   --radius-sm: 10px;
   --radius-md: 18px;
   --radius-lg: 28px;
+
+  --shadow-sm: 0 4px 16px rgba(46, 42, 59, 0.08);
+  --shadow-md: 0 16px 36px rgba(46, 42, 59, 0.14);
 
   --wrap-width: 1120px;
 }
@@ -95,11 +99,12 @@ img, svg { display: block; max-width: 100%; }
   font-weight: 600;
   font-size: 0.95rem;
   text-decoration: none;
-  transition: transform 0.15s ease, background 0.15s ease;
+  transition: transform 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
   border: 2px solid transparent;
 }
 
-.btn:hover { transform: translateY(-2px); }
+.btn:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+.btn:active { transform: translateY(-1px); }
 
 .btn-primary {
   background: var(--coral);
@@ -121,9 +126,9 @@ img, svg { display: block; max-width: 100%; }
   position: sticky;
   top: 0;
   z-index: 20;
-  background: rgba(255, 248, 240, 0.92);
+  background: rgba(255, 246, 250, 0.9);
   backdrop-filter: blur(6px);
-  border-bottom: 1px solid rgba(38, 48, 46, 0.08);
+  border-bottom: 1px solid rgba(46, 42, 59, 0.08);
 }
 
 .header-inner {
@@ -173,7 +178,10 @@ img, svg { display: block; max-width: 100%; }
 }
 
 /* ---- Hero --------------------------------------------------------------*/
-.hero { padding: 64px 0 40px; }
+.hero {
+  padding: 64px 0 40px;
+  background: linear-gradient(160deg, var(--skyblue) 0%, var(--cream) 55%, var(--blush) 100%);
+}
 
 .hero-inner {
   display: grid;
@@ -254,18 +262,33 @@ img, svg { display: block; max-width: 100%; }
   border-radius: var(--radius-md);
   padding: 28px 22px;
   text-align: center;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
+.stage-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-md); }
+
+.stage-icon {
+  width: 68px;
+  height: 68px;
+  margin: 0 auto 16px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--skyblue);
+}
+.stage-card:nth-child(even) .stage-icon { background: var(--blush); }
 
 .stage-icon svg {
-  width: 40px;
-  height: 40px;
-  margin: 0 auto 16px;
+  width: 32px;
+  height: 32px;
   fill: none;
-  stroke: var(--teal);
+  stroke: var(--teal-deep);
   stroke-width: 2.2;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
+.stage-card:nth-child(even) .stage-icon svg { stroke: var(--coral-dark); }
 
 /* ---- Serviços --------------------------------------------------------- */
 .service-grid {
@@ -280,7 +303,11 @@ img, svg { display: block; max-width: 100%; }
   border-left: 4px solid var(--coral);
   border-radius: var(--radius-sm);
   padding: 28px 26px;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
+.service-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+.service-card:nth-child(even) { border-left-color: var(--teal); }
 
 /* ---- Região ------------------------------------------------------------ */
 .section-regiao { max-width: 640px; }
@@ -302,11 +329,22 @@ img, svg { display: block; max-width: 100%; }
     var(--white) 10px,
     var(--white) 20px
   );
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.gallery-placeholder:hover { transform: scale(1.03); box-shadow: var(--shadow-md); }
+.gallery-placeholder:nth-child(even) {
+  background: repeating-linear-gradient(
+    45deg,
+    var(--skyblue),
+    var(--skyblue) 10px,
+    var(--white) 10px,
+    var(--white) 20px
+  );
 }
 
 /* ---- Contato ------------------------------------------------------------*/
 .section-contato {
-  background: var(--teal-deep);
+  background: linear-gradient(135deg, var(--teal-deep) 0%, #143955 100%);
   color: var(--cream);
   text-align: center;
 }
@@ -332,7 +370,7 @@ img, svg { display: block; max-width: 100%; }
     right: 0;
     background: var(--cream);
     padding: 20px 24px;
-    border-bottom: 1px solid rgba(38, 48, 46, 0.08);
+    border-bottom: 1px solid rgba(46, 42, 59, 0.08);
   }
 
   .hero-inner { grid-template-columns: 1fr; }
